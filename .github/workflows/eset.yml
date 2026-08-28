@@ -1,8 +1,10 @@
 name: Account and Key Generator
 
 on:
- # schedule: #if need schedule 
- #   - cron: "0 */2 * * *"
+  # GitHub cron cannot express a rolling 30-day interval, so run once per
+  # calendar month at 00:00 UTC.
+  schedule:
+    - cron: "0 0 1 * *"
   workflow_dispatch:
     inputs:
       account:
@@ -69,9 +71,9 @@ jobs:
             echo "mail=${{ github.event.inputs.mail }}" >> $GITHUB_OUTPUT
             echo "key_type=${{ github.event.inputs.key_type }}" >> $GITHUB_OUTPUT
             echo "branch=${{ github.event.inputs.branch }}" >> $GITHUB_OUTPUT
-          else #if fallback then
-            echo "account=0" >> $GITHUB_OUTPUT
-            echo "key=1" >> $GITHUB_OUTPUT
+          else # Scheduled run
+            echo "account=1" >> $GITHUB_OUTPUT
+            echo "key=0" >> $GITHUB_OUTPUT
             echo "mail=emailfake" >> $GITHUB_OUTPUT
             echo "key_type=--key" >> $GITHUB_OUTPUT
             echo "branch=main" >> $GITHUB_OUTPUT
