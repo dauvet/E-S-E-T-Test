@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       account:
-        description: 'Number of Accounts to be generated (default = 0)'
+        description: 'Number of Accounts to be generated (default = 1)'
         required: false
-        default: '0'
+        default: '1'
         type: string
       key:
         description: 'Number of Keys to be generated (default = 1)'
@@ -28,7 +28,7 @@ on:
           - inboxes
           - incognitomail
           - emailfake
-        default: emailfake
+        default: fakemail
       key_type:
         description: 'Modes of operation'
         required: true
@@ -70,9 +70,9 @@ jobs:
             echo "key_type=${{ github.event.inputs.key_type }}" >> $GITHUB_OUTPUT
             echo "branch=${{ github.event.inputs.branch }}" >> $GITHUB_OUTPUT
           else #if fallback then
-            echo "account=0" >> $GITHUB_OUTPUT
+            echo "account=1" >> $GITHUB_OUTPUT
             echo "key=1" >> $GITHUB_OUTPUT
-            echo "mail=emailfake" >> $GITHUB_OUTPUT
+            echo "mail=fakemail" >> $GITHUB_OUTPUT
             echo "key_type=--key" >> $GITHUB_OUTPUT
             echo "branch=main" >> $GITHUB_OUTPUT
           fi
